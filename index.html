@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mixcoha</title>
+  <meta name="description" content="Espacio personal de Edgar Mixcoha.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #13221c;
+      --moss: #1f3d32;
+      --leaf: #3f6b55;
+      --sand: #e7dfd0;
+      --glow: #c9a66b;
+      --paper: #f3eee4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: "Source Sans 3", sans-serif;
+      color: var(--paper);
+      background:
+        radial-gradient(1200px 700px at 15% -10%, rgba(201, 166, 107, 0.22), transparent 55%),
+        radial-gradient(900px 600px at 100% 20%, rgba(63, 107, 85, 0.45), transparent 50%),
+        linear-gradient(160deg, var(--ink) 0%, var(--moss) 55%, #0c1612 100%);
+      background-attachment: fixed;
+    }
+
+    .grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    main {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: clamp(1.5rem, 5vw, 3rem);
+    }
+
+    .stage {
+      width: min(42rem, 100%);
+      animation: rise 900ms ease-out both;
+    }
+
+    .brand {
+      font-family: Fraunces, serif;
+      font-weight: 700;
+      font-size: clamp(3.4rem, 12vw, 6.2rem);
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      color: var(--sand);
+      text-wrap: balance;
+    }
+
+    .brand span {
+      display: inline-block;
+      color: var(--glow);
+      animation: glow 2.8s ease-in-out infinite alternate;
+    }
+
+    .lede {
+      margin-top: 1.25rem;
+      max-width: 28rem;
+      font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+      line-height: 1.55;
+      color: color-mix(in srgb, var(--paper) 82%, transparent);
+      animation: rise 900ms ease-out 120ms both;
+    }
+
+    .actions {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      animation: rise 900ms ease-out 220ms both;
+    }
+
+    .actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: 0.7rem 1.15rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: transform 180ms ease, background 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+
+    .actions a:hover {
+      transform: translateY(-2px);
+    }
+
+    .actions a.primary {
+      background: var(--glow);
+      color: var(--ink);
+    }
+
+    .actions a.primary:hover {
+      background: #d8b67a;
+    }
+
+    .actions a.ghost {
+      border: 1px solid color-mix(in srgb, var(--sand) 35%, transparent);
+      color: var(--sand);
+      background: color-mix(in srgb, var(--leaf) 18%, transparent);
+    }
+
+    .actions a.ghost:hover {
+      border-color: color-mix(in srgb, var(--sand) 70%, transparent);
+      background: color-mix(in srgb, var(--leaf) 30%, transparent);
+    }
+
+    .meta {
+      margin-top: 2.5rem;
+      font-size: 0.92rem;
+      color: color-mix(in srgb, var(--sand) 55%, transparent);
+      animation: rise 900ms ease-out 320ms both;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 0 transparent;
+      }
+      to {
+        text-shadow: 0 0 28px color-mix(in srgb, var(--glow) 45%, transparent);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <main>
+    <div class="stage">
+      <h1 class="brand">Mixco<span>ha</span></h1>
+      <p class="lede">
+        Espacio personal de Edgar Mixcoha. Aquí irán mis páginas y proyectos.
+      </p>
+      <div class="actions">
+        <a class="primary" href="https://github.com/mixcoha">Ver en GitHub</a>
+      </div>
+      <p class="meta">mixcoha.github.io</p>
+    </div>
+  </main>
+</body>
+</html>
